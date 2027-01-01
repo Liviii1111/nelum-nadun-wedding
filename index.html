@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nelum &amp; Nadun | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Toggle -->
+  <button id="music-toggle" class="music-btn hidden" aria-label="Toggle music">
+    <span id="music-icon">🔊</span>
+  </button>
+
+  <!-- Falling Lotus Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- INTRO SCREEN -->
+  <section id="intro-screen" class="intro-screen">
+    <video id="intro-video" autoplay muted loop playsinline preload="auto" poster="assets/1.jpg">
+      <source src="assets/gemini_generated_video_e6bb5dca.mp4" type="video/mp4" />
+    </video>
+    <div id="video-fallback" class="video-fallback hidden">
+      Tap “Click Here” to enter the invitation
+    </div>
+    <div class="intro-overlay">
+      <button id="enter-btn" class="enter-btn" type="button">Click Here</button>
+    </div>
+  </section>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- Decorative Lotus Border -->
+    <img src="assets/lotus-border.jpg" alt="" class="side-lotus-border left-border" />
+    <img src="assets/lotus-border.jpg" alt="" class="side-lotus-border right-border" />
+
+    <!-- HERO & PARENTS INVITATION -->
+    <section class="hero-section reveal">
+      <div class="card hero-card">
+        <p class="eyebrow">With the blessings of their families</p>
+        <div class="parents-block">
+          <p class="parents-line"><strong>Mr. &amp; Mrs. Balasuriya’s</strong> daughter</p>
+          <h1 class="script-name">Nelum Balasuriya</h1>
+          <p class="ampersand">&amp;</p>
+          <p class="parents-line"><strong>Mr. &amp; Mrs. Gunawardhana’s</strong> son</p>
+          <h1 class="script-name">Nadun Gunawardhana</h1>
+        </div>
+        <p class="invite-message">
+          are getting married, and with joyful hearts we invite <em>you</em> to celebrate the beginning of our forever.
+        </p>
+
+        <div class="hero-photo-frame">
+          <img src="assets/EMW_1150.jpg" alt="Nelum and Nadun portrait" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 LOTUSES DATE REVEAL (DAY / MONTH / YEAR) -->
+    <section class="section reveal">
+      <div class="card date-section-card">
+        <h2 class="section-title">Save the Date</h2>
+        <p class="section-subtitle">Tap each lotus to reveal the Day, Month, and Year</p>
+
+        <div class="lotus-date-grid">
+          <button class="lotus-tile" type="button" data-revealed="false" aria-label="Reveal wedding day">
+            <img src="assets/lotus-1.jpg" alt="Lotus for day" class="lotus-tile-img" />
+            <span class="lotus-tile-label">Day</span>
+            <span class="lotus-tile-value">12</span>
+          </button>
+
+          <button class="lotus-tile" type="button" data-revealed="false" aria-label="Reveal wedding month">
+            <img src="assets/lotus-2.jpg" alt="Lotus for month" class="lotus-tile-img" />
+            <span class="lotus-tile-label">Month</span>
+            <span class="lotus-tile-value">March</span>
+          </button>
+
+          <button class="lotus-tile" type="button" data-revealed="false" aria-label="Reveal wedding year">
+            <img src="assets/lotus-border.jpg" alt="Lotus for year" class="lotus-tile-img" />
+            <span class="lotus-tile-label">Year</span>
+            <span class="lotus-tile-value">2027</span>
+          </button>
+        </div>
+
+        <button id="reveal-all-lotuses" class="link-btn" type="button">Reveal all three lotuses</button>
+
+        <!-- Countdown Timer -->
+        <div class="countdown" id="countdown">
+          <div class="time-box"><span id="days">00</span><small>Days</small></div>
+          <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+          <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+          <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nelum+%26+Nadun+Wedding&dates=20270312T023000Z/20270312T103000Z&details=Join+us+to+celebrate+the+wedding+of+Nelum+Balasuriya+%26+Nadun+Gunawardhana!&location=Glassgow+Banquet,+Kalagedihena"
+           target="_blank" rel="noopener noreferrer" class="gold-btn">
+          📅 Add to Calendar
+        </a>
+      </div>
+    </section>
+
+    <!-- VENUE REVEAL (NO COUPLE PHOTOS) -->
+    <section class="section reveal">
+      <div class="card venue-card">
+        <h2 class="section-title">The Venue</h2>
+        <h3 class="venue-name">Glassgow</h3>
+        <p class="venue-location">Kalagedihena, Sri Lanka</p>
+
+        <div class="venue-photo-box">
+          <img src="assets/venue.jpg" alt="Glassgow Kalagedihena venue" onerror="this.parentElement.classList.add('venue-placeholder')" />
+          <p class="venue-note">Add your saved Google Maps venue photo as <code>assets/venue.jpg</code></p>
+        </div>
+
+        <a href="https://maps.app.goo.gl/AT9kX4QFQpBSL3Mu5" target="_blank" rel="noopener noreferrer" class="gold-btn">
+          📍 Open in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TIMELINE WITH SLIDING LOTUS ON POLE -->
+    <section class="section timeline-section">
+      <h2 class="section-title reveal">Wedding Timeline</h2>
+      <p class="section-subtitle reveal">Scroll down to watch the lotus glide along our day</p>
+
+      <div class="timeline-container" id="timeline-container">
+        <div class="timeline-line">
+          <div class="timeline-progress" id="timeline-progress"></div>
+          <div class="timeline-lotus-runner" id="timeline-lotus-runner" aria-hidden="true">🪷</div>
+        </div>
+
+        <div class="timeline-item left reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">8:00 AM</span>
+            <h4>Guest Arrival &amp; Welcome</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item right reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">8:40 AM</span>
+            <h4>Poruwa Ceremony</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item left reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">9:20 AM</span>
+            <h4>Reception</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item right reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">9:30 AM</span>
+            <h4>Wedding Cake Cutting &amp; Oil Lamp Lighting</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item left reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">1:00 PM</span>
+            <h4>Lunch</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item right reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">2:30 PM</span>
+            <h4>Entertainment &amp; Music</h4>
+          </div>
+        </div>
+
+        <div class="timeline-item left reveal-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content card">
+            <span class="time-badge">4:00 PM</span>
+            <h4>Send Off</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUPLE GALLERY (DISTINCT PHOTOS + EXTRA SLOTS) -->
+    <section class="section reveal">
+      <div class="card gallery-card">
+        <h2 class="section-title">Our Moments</h2>
+        <div class="gallery-grid">
+          <img src="assets/EMW_0671.jpg" alt="Nelum and Nadun holding hands" />
+          <img src="assets/EMW_0633.jpg" alt="Nelum and Nadun by the archway" />
+          <img src="assets/EMW_1286.jpg" alt="Nelum and Nadun on the steps" />
+          <img src="assets/couple-5.jpg" alt="Nelum and Nadun moment 5" onerror="this.style.display='none'" />
+          <img src="assets/couple-6.jpg" alt="Nelum and Nadun moment 6" onerror="this.style.display='none'" />
+          <img src="assets/couple-7.jpg" alt="Nelum and Nadun moment 7" onerror="this.style.display='none'" />
+          <img src="assets/couple-8.jpg" alt="Nelum and Nadun moment 8" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP SECTION -->
+    <section class="section reveal">
+      <div class="card rsvp-card">
+        <h2 class="section-title">RSVP</h2>
+        <p class="section-subtitle">Kindly confirm your attendance so we can prepare a warm welcome for you.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSctQWjYP7ZY2kLm950HTHB9WXK4kpi363S-PYw7Vx_TydsMKg/viewform"
+           target="_blank" rel="noopener noreferrer" class="gold-btn rsvp-btn">
+          💌 Confirm Your Attendance
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-names">Nelum &amp; Nadun</p>
+      <p class="footer-date">12 . 03 . 2027</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
